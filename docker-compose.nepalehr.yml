@@ -1,0 +1,14 @@
+# Drop-in override for Bahmni/bahmni-docker (bahmni-lite) to mount this
+# updated NepalEHR config for Bahmni Lite 2.0.
+#
+# Usage (from Bahmni/bahmni-docker/bahmni-lite):
+#   docker compose --env-file .env \
+#     -f docker-compose.yml \
+#     -f /path/to/nepalehr-config/docker-compose.nepalehr.yml up -d
+
+services:
+  openmrs:
+    environment:
+      TZ: Asia/Kathmandu
+    volumes:
+      - ${NEPALEHR_CONFIG_PATH:-/opt/nepalehr/nepalehr-config}/bahmni-lite-2.0:/etc/bahmni_config/:ro
